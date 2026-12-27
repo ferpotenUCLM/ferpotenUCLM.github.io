@@ -80,12 +80,55 @@ h1{font-size:clamp(42px,5.4vw,78px);line-height:.98;font-weight:800;letter-spaci
 .bars b{font-size:22px}
 .bars i{display:block;height:16px;border-radius:3px;background:var(--link);margin-top:5px;min-width:4px}
 
-.list{list-style:none;padding:0;margin-top:clamp(28px,4vw,48px)}
-.list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 60px;gap:6px 36px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
-.list li:last-child{border-bottom:1px solid var(--line)}
-.list small{display:block;font-size:15px;color:var(--soft);font-weight:400;margin-top:3px}
-.list a{font-weight:650;min-height:44px;display:inline-flex;align-items:center}
-
+.sub{margin-top:14px;font-size:19px;color:var(--soft)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,80px) clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,52px)}
+.plate{display:flex;flex-direction:column;gap:20px}
+.plate.wide,.plate.solo-tx{grid-column:1/-1}
+.plate.wide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,48px);align-items:center}
+.plate:not(.wide):not(.solo-tx) .fig{flex:1}
+.solo-tx{border-top:1px solid var(--line);padding-top:28px}
+.tx p{margin-top:10px}
+.tx small{display:block;font-size:15px;color:var(--soft);font-weight:400;margin-top:3px}
+.tx a{font-weight:650;min-height:44px;display:inline-flex;align-items:center;margin:6px 18px 0 0}
+.note{font-size:16px}.tx .note{color:var(--soft)}
+.fig{border-radius:16px;padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;justify-content:center;color:var(--fi);background:var(--fb);--fi:light-dark(#161a2b,#eceef8)}
+.fig .big{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.02em}
+.f-par{--fb:light-dark(#e6eaf9,#1a2038)}.f-arco{--fb:#161a2b;--fi:#fff}.f-rei{--fb:light-dark(#ffe3dc,#2b1d2b)}
+.f-dis{--fb:light-dark(#fff1c4,#262338)}.f-gam{--fb:light-dark(#dcf1ec,#13292c)}.f-dfs{--fb:light-dark(#ece4fb,#221d3a)}.f-adv{--fb:#a3173a;--fi:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button,.ctl input,.ctl select{font:inherit;font-size:16px;font-weight:650;min-height:44px;padding:6px 14px;border-radius:9px;border:2px solid var(--fi);background:transparent;color:var(--fi)}
+.ctl button{cursor:pointer}.ctl button[aria-pressed=true],.ctl button[type=submit]{background:var(--fi);color:light-dark(#fff,#161a2b)}
+.f-arco .ctl button[aria-pressed=true]{background:#ffc21f;border-color:#ffc21f;color:#161a2b}
+.ctl input{width:92px}.ctl select option{color:#161a2b;background:#fff}
+.datos{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+.datos i{aspect-ratio:1;border-radius:3px;background:light-dark(#c3cae6,#39415f)}
+.datos i.hecho{background:var(--h)}.datos i.pika{border-radius:50%;background:#ffc21f;box-shadow:0 0 0 2px light-dark(#c3cae6,#39415f)}.datos i.pika.hecho{box-shadow:0 0 0 2.5px var(--h)}
+canvas{display:block;width:100%;height:auto;border-radius:6px}
+.f-arco .note,.f-dfs .note{min-height:50px}
+.reinas{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(100%,340px);margin:auto;border-radius:8px;overflow:hidden;container-type:inline-size}
+.reinas i{aspect-ratio:1;background:#fff;color:#a3173a;font-style:normal;font-size:calc(72cqw/var(--n));display:grid;place-items:center;line-height:1}
+.reinas i.osc{background:#f4a896}
+.ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.ruta li{position:relative;border:2px solid var(--fi);border-radius:10px;padding:12px 10px;font-weight:700;font-size:16px;line-height:1.2;transition:background .2s}
+.ruta small{display:block;font-weight:400;font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+.ruta li+li::before{content:"";position:absolute;right:calc(100% + 2px);top:50%;width:22px;height:2px;background:var(--fi)}
+.ruta li.va{background:#ffc21f;color:#161a2b}
+.json{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:15px;font-weight:650}
+pre{margin:6px 0 0;padding:12px;border-radius:8px;background:#161a2b;color:#fff;font:14px/1.5 ui-monospace,Consolas,monospace;min-height:66px;white-space:pre-wrap;overflow-wrap:anywhere}
+.f-gam svg{width:100%;height:auto;display:block}
+.f-gam line{stroke:#0f7f74;opacity:.8}.f-gam .l1{stroke:#e0813a}
+.f-gam circle{fill:#161a2b}.f-gam .o0{fill:#0f7f74}.f-gam .o1{fill:#b9571a}
+.f-gam text{text-anchor:middle;font-weight:750;font-size:17px}.f-gam .on{fill:#fff}.f-gam .s{font-size:14px;font-weight:500}
+.f-gam .n{fill:var(--fi);stroke:var(--fb);stroke-width:5px;paint-order:stroke}
+.f-gam label{font-size:16px}.f-gam input{display:block;width:100%;height:32px;margin:0;accent-color:#0f7f74}
+.red{position:relative;aspect-ratio:1.25;width:100%}
+.red svg{position:absolute;inset:0;width:100%;height:100%}.red line{stroke:light-dark(#b9a7e6,#51477f);stroke-width:3}.red line.ya{stroke:#7a3fb0;stroke-width:6}
+.red button{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:3px solid #7a3fb0;background:light-dark(#fff,#161a2b);color:var(--fi);font:inherit;font-weight:750;line-height:1;cursor:pointer;display:grid;place-content:center;padding:0}
+.red button small{display:block;font-size:13px;font-weight:500;min-height:13px;margin-top:2px}.red button.ya{background:#7a3fb0;color:#fff}
+.puertas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.puertas button{aspect-ratio:1;border:0;border-radius:8px;background:var(--c);color:#161a2b;font:inherit;font-weight:750;font-size:19px;cursor:pointer;padding:0;transition:opacity .15s}
+.puertas button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}.puertas button.no{opacity:.22}
+.clave button{border-color:var(--c);display:inline-flex;align-items:center}.clave button[aria-pressed=true]{background:var(--c);color:#161a2b}
 .know{background:var(--blue);color:#fff}
 .know dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:clamp(28px,4vw,48px)}
 .know dt{font-size:20px;font-weight:700;color:var(--sun)}
@@ -108,10 +151,10 @@ footer .cta{margin-top:0}
  .hero .mid{padding:22px 0 0}
  .hero figure img{position:static;aspect-ratio:4/3;height:auto}
  .hero figcaption{position:static;max-width:none}
+ .plates,.plate.wide{grid-template-columns:minmax(0,1fr)}
  .two,.did,.know dl,.edu{grid-template-columns:minmax(0,1fr)}
- .list li{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr)}.nums div{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:14px;align-items:center}.nums dd{margin:0}}
+@media(max-width:560px){.datos{grid-template-columns:repeat(20,minmax(0,1fr))}.ruta{grid-template-columns:minmax(0,1fr);gap:12px}.ruta li+li::before{right:auto;left:24px;top:-14px;width:2px;height:12px}.json{grid-template-columns:minmax(0,1fr)}.puertas{grid-template-columns:repeat(6,minmax(0,1fr))}.red button{width:48px;height:48px}.nums{grid-template-columns:minmax(0,1fr)}.nums div{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:14px;align-items:center}.nums dd{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{
  @page{margin:14mm}
@@ -119,21 +162,20 @@ footer .cta{margin-top:0}
  body{font-size:10.5pt;line-height:1.4}
  .hero,.know,.loop,footer{background:none!important;color:#000}
  .hero,.two{display:block;min-height:0}
- .hero nav,.hero figure,.cta,.two figure,.playwrap,.bars i,.skip{display:none!important}
+ .hero nav,.hero figure,.cta,.two figure,.playwrap,.fig,.noimp,.sub,.bars i,.skip{display:none!important}
  .hero .txt,.hero .mid,.band{padding:0}
- .band{margin-top:7mm}
+ .band{margin-top:5mm}
  h1{font-size:26pt}h2{font-size:15pt;max-width:none}h3,.know dt{font-size:11.5pt}
  .role,.know dt{color:#1d3bb8;margin-top:3mm}
  .lead{font-size:11pt;margin-top:2mm}
  .two h2+p,.two p+p{margin-top:2mm}
- .nums,.did,.know dl,.edu,.list{margin-top:4mm;gap:3mm 8mm;padding-top:2mm}
+ .nums,.did,.know dl,.edu {margin-top:4mm;gap:3mm 8mm;padding-top:2mm}
  .nums dt{font-size:16pt}
- .list li{padding:2mm 0;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 60px}
- .list a,.links a{min-height:0}.links{margin-top:2mm}
  .did,.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.know dl,.edu{grid-template-columns:repeat(2,minmax(0,1fr))}
- .nums dd,.did p,.edu p,.know dd,.list p,.list small,.bars div{font-size:9.5pt;margin-top:1mm}.bars{margin-top:2mm;gap:0}.bars b{font-size:11pt}.know dt{margin-top:0}p{max-width:none}
+ .nums dd,.did p,.edu p,.know dd,.tx p,.tx small,.bars div{font-size:9.5pt;margin-top:1mm}.bars{margin-top:2mm;gap:0}.bars b{font-size:11pt}.know dt{margin-top:0}p{max-width:none}
  .solo{display:block!important}
- .did div,.know dl div,.edu div,.list li{break-inside:avoid}h2{break-after:avoid}
+ .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm 8mm;margin-top:3mm}.plate.wide,.plate.solo-tx{display:block;grid-column:auto;border:0;padding:0}.tx small{display:inline;margin-left:2mm}.tx a{margin-top:0}
+ .did div,.know dl div,.edu div,.plate{break-inside:avoid}h2{break-after:avoid}
 }
 </style>
 </head>
@@ -217,26 +259,113 @@ footer .cta{margin-top:0}
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Más trabajos</h2>
-  <ul class="list">
-    <li><h3>Computación paralela <small>2025‑26</small></h3><p>El mismo cálculo llevado a varios núcleos con OpenMP, a un clúster con MPI y a la tarjeta gráfica con OpenACC. C++20 y CMake.</p><a href="https://github.com/ferpotenUCLM/ARQUITECTURA-AVANZADA-DE-COMPUTADORES">Código</a></li>
-    <li><h3>Anomalías en imágenes hiperespectrales <small>2024‑25</small></h3><p>Prácticas de arquitectura de computadores: vectorización, análisis de rendimiento y paralelización con DPC++ de un algoritmo que detecta anomalías.</p><a href="https://github.com/ferpotenUCLM/ARCO-UCLM-2024-25">Código</a></li>
-    <li><h3>Calculadora distribuida <small>2025</small></h3><p>Un servidor ZeroC Ice que recibe operaciones y devuelve resultados a través de Apache Kafka, con una pasarela entre los dos. Python.</p><a href="https://github.com/ferpotenUCLM/DistributedSystems">Código</a></li>
-    <li><h3>Algoritmos avanzados <small>2025‑26</small></h3><p>Vuelta atrás, ramificación y poda, programación dinámica y algoritmos probabilistas en Java, con visualizadores propios para estudiar la recursión y las N reinas.</p><a href="https://github.com/ferpotenUCLM/Algoritmos-Avanzados-Diseno-de-Algoritmos-URJC">Código</a></li>
-    <li><h3>Calendario de Adviento saludable <small>2026</small></h3><p>Web de 24 días con una actividad diaria que se desbloquea por fecha y recuerda el progreso. HTML, CSS y JavaScript.</p><a href="https://ferpotenuclm.github.io/Calendario-Adviento/">Abrir</a></li>
-    <li><h3>Pilgrimfy <small>2022, en equipo</small></h3><p>Proyecto de Ingeniería del Software II entre cinco personas, del análisis y el diseño en UML al código en Java con Maven.</p><a href="https://github.com/PabloDelHoyo/ISO2-2022-A02">Código</a></li>
-  </ul>
+  <h2>Más proyectos, en marcha</h2>
+  <p class="sub">Cada gráfico ejecuta en pequeño el mismo algoritmo que el código de su repositorio. Tócalos.</p>
+  <div class="plates">
+
+    <article class="plate wide">
+      <div class="fig f-par">
+        <div class="ctl" id="par-hilos" role="group" aria-label="Número de hilos"><button type="button" value="1" aria-pressed="false">1 hilo</button><button type="button" value="2" aria-pressed="false">2 hilos</button><button type="button" value="4" aria-pressed="true">4 hilos</button><button type="button" value="8" aria-pressed="false">8 hilos</button></div>
+        <div id="par-datos" class="datos" role="img" aria-label="240 registros de muestra repartidos por colores entre los hilos; los redondos y amarillos son Pikachus"></div>
+        <p class="big" id="par-suma"></p><p class="note" id="par-pasos"></p>
+      </div>
+      <div class="tx"><h3>Computación paralela <small>2025‑26</small></h3>
+        <p>¿Cuántos Pikachus hay en un registro de avistamientos? El mismo recuento, repartido entre varios núcleos con OpenMP, entre los nodos de un clúster con MPI y preparado para la tarjeta gráfica con OpenACC. C++20 y CMake.</p>
+        <p class="note noimp">240 registros de muestra. Cada color es un hilo y los puntos amarillos son Pikachus.</p>
+        <a href="https://github.com/ferpotenUCLM/ARQUITECTURA-AVANZADA-DE-COMPUTADORES">Código</a></div>
+    </article>
+
+    <article class="plate">
+      <div class="fig f-arco">
+        <div class="ctl" id="arco-k" role="group" aria-label="Vectores de fondo restados"><button type="button" value="0" aria-pressed="false">Imagen</button><button type="button" value="1" aria-pressed="false">−1 vector</button><button type="button" value="2" aria-pressed="false">−2</button><button type="button" value="3" aria-pressed="true">−3</button></div>
+        <canvas id="arco-img" role="img" aria-label="Mapa de brillo de una imagen hiperespectral de muestra con las anomalías recuadradas"></canvas>
+        <p class="note" id="arco-txt" aria-live="polite"></p>
+      </div>
+      <div class="tx"><h3>Anomalías en imágenes hiperespectrales <small>2024‑25</small></h3>
+        <p>El algoritmo LbL‑FAD, del IUMA de Las Palmas, resta lo que se parece al fondo hasta que solo queda lo raro. En estas prácticas lo aceleré con OpenMP y DPC++, tras analizar su rendimiento y vectorización.</p>
+        <p class="note noimp">Imagen de muestra, de 56 × 30 píxeles y 16 bandas.</p>
+        <a href="https://github.com/ferpotenUCLM/ARCO-UCLM-2024-25">Código</a></div>
+    </article>
+
+    <article class="plate">
+      <div class="fig f-rei">
+        <div class="ctl" id="rei-n" role="group" aria-label="Tamaño del tablero"><button type="button" value="4" aria-pressed="false">4 reinas</button><button type="button" value="5" aria-pressed="false">5</button><button type="button" value="6" aria-pressed="true">6</button><button type="button" value="8" aria-pressed="false">8</button></div>
+        <div id="rei-tablero" class="reinas" role="img" aria-label="Tablero de ajedrez con reinas que no se atacan"></div>
+        <p class="note" id="rei-txt"></p>
+      </div>
+      <div class="tx"><h3>Algoritmos avanzados <small>2025‑26</small></h3>
+        <p>Algoritmos voraces, vuelta atrás, ramificación y poda, programación dinámica y algoritmos probabilistas en Java, con visualizadores propios para estudiar la recursión y las N reinas.</p>
+        <p class="note noimp">Elige un tamaño y mira cómo coloca, se equivoca y retrocede.</p>
+        <a href="https://github.com/ferpotenUCLM/Algoritmos-Avanzados-Diseno-de-Algoritmos-URJC">Código</a></div>
+    </article>
+
+    <article class="plate wide">
+      <div class="fig f-dis">
+        <form id="dis-form" class="ctl"><input id="dis-a" type="number" step="any" value="5" aria-label="Primer número"><select id="dis-op" aria-label="Operación"><option value="sum">+</option><option value="sub">−</option><option value="mult">×</option><option value="div">÷</option></select><input id="dis-b" type="number" step="any" value="3" aria-label="Segundo número"><button type="submit">Enviar</button></form>
+        <ol class="ruta" id="dis-ruta"><li>Cliente</li><li>Kafka <small>calculator_<wbr>requests</small></li><li>Pasarela <small>gateway.py</small></li><li>Servidor Ice <small>server.py</small></li><li>Kafka <small>calculator_<wbr>responses</small></li></ol>
+        <p class="note" id="dis-txt" aria-live="polite"></p>
+        <div class="json"><div>Petición<pre id="dis-pet"></pre></div><div>Respuesta<pre id="dis-res"></pre></div></div>
+      </div>
+      <div class="tx"><h3>Calculadora distribuida <small>2025</small></h3>
+        <p>Un servidor ZeroC Ice que hace las cuentas y una pasarela en Python que lo conecta con Apache Kafka: lee cada petición de una cola y deja el resultado en otra. Si algo falla, responde con el error.</p>
+        <p class="note noimp">Prueba a dividir entre cero.</p>
+        <a href="https://github.com/ferpotenUCLM/DistributedSystems">Código</a></div>
+    </article>
+
+    <article class="plate">
+      <div class="fig f-gam">
+        <svg id="gam-red" viewBox="0 0 422 300" role="img" aria-label="Dos orígenes que envían mercancía a tres destinos; el grosor de cada línea es la cantidad"></svg>
+        <p class="big">Coste <span id="gam-z"></span></p><p class="note" id="gam-txt" aria-live="polite"></p>
+        <label>De S1 a D1: <b id="gam-av"></b><input type="range" id="gam-a" min="0" max="71" value="71"></label>
+        <label>De S1 a D2: <b id="gam-bv"></b><input type="range" id="gam-b" min="0" max="103" value="32"></label>
+        <div class="ctl"><button type="button" id="gam-opt">Ver el óptimo</button></div>
+      </div>
+      <div class="tx"><h3>Optimización con GAMS <small>2026</small></h3>
+        <p>Modelos de programación lineal y entera: transporte al menor coste, asignación de tareas y planificación de plantillas por franjas horarias.</p>
+        <p class="note noimp">Es el problema de transporte del laboratorio 2, con sus datos. Mueve los envíos e intenta bajar a 5336.</p>
+        <a href="https://github.com/ferpotenUCLM/GAMS">Código</a></div>
+    </article>
+
+    <article class="plate">
+      <div class="fig f-dfs">
+        <div class="red" id="dfs-red"><svg aria-hidden="true"></svg></div>
+        <p class="note" id="dfs-txt" aria-live="polite"></p>
+      </div>
+      <div class="tx"><h3>Primeros programas en C y C++ <small>2022‑24</small></h3>
+        <p>Donde empecé: punteros, cadenas y ficheros en C; vectores, recursión y recorrido de grafos en C++.</p>
+        <p class="note noimp">Toca un vértice y el recorrido en profundidad empezará en él, como en grafosc.cpp.</p>
+        <a href="https://github.com/ferpotenUCLM/C_LEARNING_REPO">Código</a></div>
+    </article>
+
+    <article class="plate wide">
+      <div class="fig f-adv">
+        <p class="big" id="adv-tit" aria-live="polite"></p><p class="note" id="adv-cat"></p>
+        <div class="puertas" id="adv-puertas"></div>
+        <div class="ctl clave" id="adv-clave" role="group" aria-label="Destacar una categoría"></div>
+      </div>
+      <div class="tx"><h3>Calendario de Adviento saludable <small>2026</small></h3>
+        <p>Web de 24 días con una actividad diaria que se desbloquea por fecha y recuerda el progreso en el navegador. HTML, CSS y JavaScript, sin dependencias.</p>
+        <p class="note noimp">Aquí puedes abrir todas las puertas; en la web original se abren día a día.</p>
+        <a href="https://ferpotenuclm.github.io/Calendario-Adviento/">Abrir el calendario</a> <a href="https://github.com/ferpotenUCLM/Calendario-Adviento">Código</a></div>
+    </article>
+
+    <article class="plate solo-tx">
+      <div class="tx"><h3>Pilgrimfy <small>2022, en equipo</small></h3>
+        <p>Proyecto de Ingeniería del Software II entre cinco personas, del análisis y el diseño en UML al código en Java con Maven.</p>
+        <a href="https://github.com/PabloDelHoyo/ISO2-2022-A02">Código</a></div>
+    </article>
+  </div>
 </div></section>
 
 <section class="band know" id="conocimientos"><div class="in">
   <h2>Con qué he trabajado</h2>
   <dl>
-    <div><dt>Lenguajes</dt><dd>Python, Java, JavaScript, C++, C, HTML y CSS</dd></div>
+    <div><dt>Lenguajes</dt><dd>Python, Java, JavaScript, C++, C, GAMS, HTML y CSS</dd></div>
     <div><dt>Inteligencia artificial</dt><dd>Búsqueda heurística, reconocimiento de voz y separación de hablantes, OCR, búsqueda semántica y modelos de lenguaje por API o en local</dd></div>
     <div><dt>Web y gráficos</dt><dd>FastAPI, WebGL2, WebRTC, accesibilidad con ARIA y diseño adaptable</dd></div>
     <div><dt>Paralelismo y sistemas distribuidos</dt><dd>OpenMP, MPI, OpenACC, DPC++, Apache Kafka y ZeroC Ice</dd></div>
     <div><dt>Calidad y herramientas</dt><dd>pytest, JUnit 5, Git, GitHub Pages, Codespaces, Maven, CMake y Linux con WSL</dd></div>
-    <div><dt>Modelado</dt><dd>UML, BPMN 2.0 y Bizagi; analizadores de lenguajes con ANTLR y CUP</dd></div>
+    <div><dt>Modelado</dt><dd>Programación lineal y entera, UML, BPMN 2.0 y Bizagi; analizadores de lenguajes con ANTLR y CUP</dd></div>
   </dl>
 </div></section>
 
@@ -301,5 +430,6 @@ footer .cta{margin-top:0}
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => print()));
 }
 </script>
+<script src="graficos.js"></script>
 </body>
 </html>
