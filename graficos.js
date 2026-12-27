@@ -402,3 +402,194 @@ intenta(() => {
   const ro = new ResizeObserver(dibuja); ro.observe(svg);
   dibuja();
 });
+
+/* Pilgrimfy: buscar negocios cercanos, con el permiso, el tipo y las ofertas que pedía el diseño */
+intenta(() => {
+  const PUEBLOS = [['Sarria', 42.7800, -7.4143, 0], ['Barbadelo', 42.7667, -7.4500], ['Ferreiros', 42.7832, -7.5330], ['Portomarín', 42.8078, -7.6156, 22.2], ['Gonzar', 42.8254, -7.6961], ['Ligonde', 42.8578, -7.7789], ['Palas de Rei', 42.8736, -7.8694, 47], ['Melide', 42.9142, -8.0161], ['Arzúa', 42.9280, -8.1607, 75.5], ['O Pedrouzo', 42.9044, -8.3625, 94.8], ['Lavacolla', 42.8998, -8.4467], ['Monte do Gozo', 42.8893, -8.4937], ['Santiago', 42.8805, -8.5457, 114.2]];
+  // Nombre, tipo, kilómetro, separación del camino en km, valoración y oferta
+  const NEGOCIOS = [['Bota Feliz', 'A', 1.2, -.8, 4.6, 'desayuno incluido'], ['Caldo Veloz', 'R', 5, .9, 4.1], ['Ampolla Cero', 'F', 8, 1.3, 4.8], ['Pan con Prisa', 'R', 12.5, -.7, 4.3, 'bocadillo a mitad de precio'], ['Litera Alta', 'A', 21.4, -.8, 3.9], ['Tirita Amiga', 'F', 24.2, -.8, 4.7, 'segunda venda gratis'], ['Cuesta Arriba', 'R', 26, .9, 4.4], ['Mochila Vacía', 'A', 33, -1.2, 4.2, 'lavadora gratis'], ['Tortilla Infinita', 'R', 38.6, -1, 4.9], ['Pie Contento', 'F', 45.6, -.7, 4.5, '10 % en plantillas'], ['Siesta Larga', 'A', 48.6, -.9, 4.6], ['La Segunda Cena', 'R', 51.6, 1, 4, 'postre de regalo'], ['Pulpo Tranquilo', 'R', 60.8, -.9, 4.8, 'ración para dos'], ['Rodilla Nueva', 'F', 63.4, -.9, 4.3], ['Ronquido Suave', 'A', 74.4, -.8, 3.8, 'tapones para los oídos'], ['Queso Valiente', 'R', 78, -1, 4.7], ['Gasa Fina', 'F', 85, 1.1, 4.2], ['Sueño Reparado', 'A', 94, -.7, 4.5, 'cena incluida'], ['Postre Merecido', 'R', 97, -1, 4.6], ['Última Colina', 'A', 108.4, -1, 4.4], ['Meta Sana', 'F', 112.2, -.9, 4.1, 'masaje de pies'], ['Cena de Llegada', 'R', 114.1, -.9, 4.9]];
+  const TIPO = {A: 'Albergue', R: 'Restaurante', F: 'Farmacia'}, FIN = 114.2, RADIO = 4, PX = 18;
+  const KX = 81.5, KY = 111.2, LA0 = 42.85, LO0 = -8, plano = (la, lo) => [(lo - LO0) * KX, (LA0 - la) * KY];
+
+  // Curva suave que pasa por los pueblos, con el kilómetro de cada punto
+  const V = PUEBLOS.map(p => plano(p[1], p[2])), linea = [], marca0 = [];
+  V.forEach((p1, i) => {
+    marca0.push(linea.length);
+    if (i === V.length - 1) return linea.push([...p1]);
+    const p0 = V[i - 1] || p1, p2 = V[i + 1], p3 = V[i + 2] || p2;
+    for (let k = 0; k < 14; k++) { const t = k / 14; linea.push([0, 1].map(c => .5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t ** 3))); }
+  });
+  const ETAPAS = PUEBLOS.map((p, i) => ({n: p[0], km: p[3], i: marca0[i]})).filter(p => p.km !== undefined), km = [0];
+  ETAPAS.slice(1).forEach((b, e) => {
+    const a = ETAPAS[e], ac = [0];
+    for (let k = a.i + 1; k <= b.i; k++) ac.push(ac.at(-1) + Math.hypot(linea[k][0] - linea[k - 1][0], linea[k][1] - linea[k - 1][1]));
+    ac.slice(1).forEach(d => km.push(a.km + (b.km - a.km) * d / ac.at(-1)));
+  });
+  const punto = q => { let k = km.findIndex(v => v >= q); k = Math.max(1, k < 0 ? km.length - 1 : k); const t = (q - km[k - 1]) / (km[k] - km[k - 1]), [a, b] = [linea[k - 1], linea[k]]; return {x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, k, ang: Math.atan2(b[1] - a[1], b[0] - a[0])}; };
+  const sitio = NEGOCIOS.map(n => { const p = punto(n[2]); return {n: n[0], t: n[1], nota: n[4], oferta: n[5], x: p.x - Math.sin(p.ang) * n[3], y: p.y + Math.cos(p.ang) * n[3]}; });
+  const aGrados = p => [LA0 - p.y / KY, LO0 + p.x / KX].map(g => g * Math.PI / 180);
+  const distancia = (p, q) => { const [a, b] = aGrados(p), [c, d] = aGrados(q), h = Math.sin((c - a) / 2) ** 2 + Math.cos(a) * Math.cos(c) * Math.sin((d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+
+  const svg = $('pil-mapa'), pon = (t, a, padre = svg, txt) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; padre.appendChild(e); return e; };
+  const radar = pon('circle', {class: 'radar', r: RADIO * PX}), g = pon('g', {}), aPx = L => L.map(p => (p[0] * PX).toFixed(1) + ',' + (p[1] * PX).toFixed(1)).join(' ');
+  pon('polyline', {class: 'senda', points: aPx(linea)}, g);
+  const andado = pon('polyline', {class: 'andado'}, g);
+  PUEBLOS.forEach((p, i) => { const [x, y] = V[i]; pon('circle', {class: 'pueblo', cx: x * PX, cy: y * PX, r: p[3] === undefined ? 4 : 6}, g); pon('text', {x: x * PX, y: y * PX - 20, class: p[3] === undefined ? 'aldea' : ''}, g, p[0]); });
+  const chinchetas = sitio.map(s => { const e = pon('g', {class: 'neg', transform: `translate(${s.x * PX} ${s.y * PX})`}, g); pon('circle', {r: 11}, e); pon('text', {y: 5}, e, s.t); return e; });
+  const yo = pon('g', {class: 'yo'}); pon('circle', {r: 13}, yo); const flecha = pon('path', {d: 'M-6 0H5M0 -5L5 0L0 5'}, yo);
+
+  const pos = $('pil-km'), permiso = $('pil-permiso'), ofertas = $('pil-ofertas'), tipos = $('pil-tipos'), lista = $('pil-lista'), anda = $('pil-anda');
+  const n1 = v => v.toFixed(1).replace('.', ',');
+  let tipo = '', reloj;
+  const pinta = () => {
+    const q = +pos.value, p = punto(q), w = svg.clientWidth || 600, h = svg.clientHeight || 280;
+    const e = Math.max(1, ETAPAS.findIndex((s, i) => i && q < s.km + (i === ETAPAS.length - 1 ? 1 : 0))), de = ETAPAS[e - 1], a = ETAPAS[e], quedan = Math.round(a.km - q);
+    g.setAttribute('transform', `translate(${w / 2 - p.x * PX} ${h / 2 - p.y * PX})`);
+    yo.setAttribute('transform', `translate(${w / 2} ${h / 2})`); flecha.setAttribute('transform', `rotate(${p.ang * 180 / Math.PI})`);
+    radar.setAttribute('cx', w / 2); radar.setAttribute('cy', h / 2); radar.style.display = permiso.checked ? '' : 'none';
+    andado.setAttribute('points', aPx([...linea.slice(0, p.k), [p.x, p.y]]));
+    $('pil-etapa').textContent = q >= FIN - .3 ? 'Has llegado a Santiago' : `Etapa ${e}: de ${de.n} a ${a.n}`;
+    $('pil-dist').textContent = `Kilómetro ${Math.round(q)} de 114` + (q >= FIN - .3 ? '' : quedan ? `, faltan ${quedan} para acabar la etapa` : ', a un paso de acabar la etapa');
+    const cerca = permiso.checked ? sitio.map((s, i) => ({...s, i, d: distancia(p, s)})).filter(s => s.d <= RADIO && (!tipo || s.t === tipo)).sort((x, y) => x.d - y.d) : [];
+    chinchetas.forEach((c, i) => { c.classList.toggle('va', cerca.some(s => s.i === i)); c.style.display = tipo && sitio[i].t !== tipo ? 'none' : ''; });
+    lista.replaceChildren();
+    cerca.slice(0, 3).forEach(s => {
+      const li = nuevo('li', {}, lista); nuevo('b', {textContent: `${TIPO[s.t]} ${s.n}`}, li); nuevo('span', {textContent: `a ${n1(s.d)} km, valoración ${n1(s.nota)} de 5`}, li);
+      if (ofertas.checked && s.oferta) nuevo('em', {textContent: `Oferta: ${s.oferta}`}, li);
+    });
+    if (!cerca.length) nuevo('li', {textContent: permiso.checked ? `No hay nada a menos de ${RADIO} km. Sigue andando.` : 'Sin tu permiso, la ubicación no se usa y no se busca nada.'}, lista);
+  };
+  const para = () => { clearInterval(reloj); reloj = 0; anda.textContent = 'Caminar'; };
+  anda.addEventListener('click', () => {
+    if (reloj) return para();
+    if (+pos.value >= FIN - .3) pos.value = 0;
+    anda.textContent = 'Parar';
+    reloj = setInterval(() => { pos.value = +pos.value + .2; pinta(); if (+pos.value >= FIN - .3) para(); }, 50);
+  });
+  pos.addEventListener('input', () => { para(); pinta(); });
+  [permiso, ofertas].forEach(c => c.addEventListener('change', pinta));
+  tipos.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tipo = b.value; marca(tipos, b); pinta(); } });
+  new ResizeObserver(pinta).observe(svg);
+  pinta();
+});
+
+/* Ingeniería del Negocio: el proceso BPMN de rescate de fauna, recorrido por una ficha */
+intenta(() => {
+  // Tipo (t tarea, x o y rombos, i inicio, f fin), texto, posición tumbado, posición de pie, duración, quién y qué hace
+  const N = {
+    ini: ['i', 'Aviso', 56, 56, 49, 66, 150],
+    reg: ['t', 'Registrar|aviso', 146, 56, 49, 126, 500, 'Coordinador', 'registra el aviso'],
+    val: ['t', 'Valorar al|animal', 146, 212, 181, 126, 500, 'Veterinario', 'valora al animal'],
+    x1: ['x', '¿Se puede|recuperar?', 248, 212, 181, 198, 200],
+    y1: ['y', '', 322, 212, 181, 262, 150],
+    o1: ['o', '', 386, 212, 181, 310, 150],
+    ope: ['t', 'Operar', 484, 164, 139, 372, 900, 'Veterinario', 'opera al animal'],
+    ped: ['t', 'Pedir|material', 484, 260, 223, 372, 350, 'Servicio web', 'pide el material'],
+    rec: ['t', 'Preparar|el recinto', 484, 372, 312, 372, 1800, 'Cuidador', 'prepara el recinto'],
+    o2: ['o', '', 582, 212, 181, 434, 100],
+    y2: ['y', '', 646, 212, 181, 482, 150],
+    rev: ['t', 'Revisar|evolución', 744, 212, 181, 546, 500, 'Veterinario', 'revisa la evolución'],
+    x2: ['x', '¿Apto para|la suelta?', 846, 212, 181, 618, 200],
+    une: ['x', '', 846, 56, 49, 618, 100],
+    sol: ['t', 'Soltar al|animal', 846, 372, 312, 618, 500, 'Cuidador', 'suelta al animal'],
+    tra: ['t', 'Comunicar|el traslado', 944, 56, 49, 690, 400, 'Correo automático', 'avisa del traslado'],
+    san: ['f', 'Santuario', 1038, 56, 49, 750, 0],
+    sue: ['t', 'Comunicar|la suelta', 1152, 56, 49, 820, 400, 'Correo automático', 'avisa de la suelta'],
+    lib: ['f', 'Liberado', 1243, 56, 49, 884, 0]
+  };
+  // d: recto; q: primero en vertical y luego en horizontal (de pie, al revés); p: lo contrario
+  const FLECHAS = [['ini', 'reg', 'd'], ['reg', 'val', 'd'], ['val', 'x1', 'd'], ['x1', 'y1', 'd', 'Sí'], ['x1', 'une', 'q', 'No'], ['y1', 'o1', 'd'], ['y1', 'rec', 'q'], ['o1', 'ope', 'q'], ['o1', 'ped', 'q'], ['o1', 'o2', 'd'], ['ope', 'o2', 'p'], ['ped', 'o2', 'p'], ['o2', 'y2', 'd'], ['rec', 'y2', 'p'], ['y2', 'rev', 'd'], ['rev', 'x2', 'd'], ['x2', 'une', 'd', 'No'], ['x2', 'sol', 'd', 'Sí'], ['une', 'tra', 'd'], ['tra', 'san', 'd'], ['sol', 'sue', 'p'], ['sue', 'lib', 'd']];
+  const ESPERA = {'ped o2': 'El pedido ya está hecho y espera a la cirugía.', 'o2 y2': 'El tratamiento ha terminado y espera al recinto.', 'rec y2': 'El recinto está listo y espera al tratamiento.'};
+  const CASOS = {aguila: ['Águila real', 1, 1, 1, 1], erizo: ['Erizo común', 0, 0, 0, 0], lince: ['Lince ibérico', 1, 0, 0, 0], buho: ['Búho real', 1, 1, 0, 1], nutria: ['Nutria', 1, 0, 1, 1]};
+  const PASO = 210, svg = $('neg-red'), caja = $('neg-casos'), dec = ['rec', 'cir', 'mat', 'apto'].map(k => $('neg-' + k));
+  const pon = (t, a, padre = svg, txt) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; padre.appendChild(e); return e; };
+
+  // Como un motor BPMN: cada rombo decide por dónde sale la ficha y las uniones esperan a todas las que llegan
+  const plan = () => {
+    const [rec, cir, mat, apto] = dec.map(c => c.checked), ini = {ini: 0}, fin = {}, via = {};
+    const pasa = (a, b) => a === 'x1' ? (b === 'y1') === rec : a === 'x2' ? (b === 'sol') === apto : a === 'o1' ? {ope: cir, ped: mat, o2: !cir && !mat}[b] : true;
+    for (const n of ['ini', 'reg', 'val', 'x1', 'y1', 'o1', 'ope', 'ped', 'rec', 'o2', 'y2', 'rev', 'x2', 'une', 'sol', 'tra', 'san', 'sue', 'lib']) {
+      const llegan = Object.entries(via).filter(([k]) => k.endsWith(' ' + n));
+      if (n !== 'ini') { if (!llegan.length) continue; ini[n] = Math.max(...llegan.map(([, v]) => v.fin)); }
+      fin[n] = ini[n] + N[n][6];
+      FLECHAS.filter(([a, b]) => a === n && pasa(a, b)).forEach(([a, b]) => { via[a + ' ' + b] = {ini: fin[n], fin: fin[n] + PASO}; });
+    }
+    return {ini, fin, via, total: Math.max(...Object.values(fin))};
+  };
+
+  let pie, nodos, lineas, fichas, P = plan(), T = P.total, cuadro, nombre = 'Águila real';
+  const dibuja = () => {
+    svg.replaceChildren(); nodos = {}; lineas = {};
+    const W = pie ? 360 : 1290, H = pie ? 926 : 428, X = n => N[n][pie ? 4 : 2], Y = n => N[n][pie ? 5 : 3];
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.toggle('pie', pie);
+    const defs = pon('defs', {}), mk = pon('marker', {id: 'neg-punta', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 13, markerHeight: 13, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+    pon('path', {d: 'M0 0L10 5L0 10z', class: 'punta'}, mk);
+    [['Coordinador', 0, 112], ['Veterinario', 112, 200], ['Cuidador', 312, 116]].forEach(([t, y, h], i) => {
+      if (pie) { const [x, w] = [[0, 98], [98, 166], [264, 96]][i]; pon('rect', {x: x + 1, y: 1, width: w - 2, height: H - 2, rx: 8, class: 'calle'}); pon('text', {x: x + w / 2, y: 22, class: 'quien'}, svg, t); }
+      else { pon('rect', {x: 1, y: y + 1, width: W - 2, height: h - 4, rx: 10, class: 'calle'}); pon('text', {x: 0, y: 0, transform: `translate(20 ${y + h / 2 - 1}) rotate(-90)`, class: 'quien'}, svg, t); }
+    });
+    const medio = n => { const t = N[n][0]; return t === 't' ? (pie ? [n === 'ope' || n === 'ped' ? 36 : 43, 23] : [54, 27]) : t === 'i' || t === 'f' ? [13, 13] : [19, 19]; };
+    FLECHAS.forEach(([a, b, m, rot]) => {
+      const [x1, y1, x2, y2] = [X(a), Y(a), X(b), Y(b)], primeroV = (m === 'q') !== pie, [mw, mh] = medio(b), [aw, ah] = medio(a), pts = [];
+      if (m !== 'd') pts.push(primeroV ? [x1, y2] : [x2, y1]);
+      const [sx, sy] = pts[0] || [x2, y2];
+      pts.unshift(sy === y1 ? [x1 + Math.sign(sx - x1) * aw, y1] : [x1, y1 + Math.sign(sy - y1) * ah]);
+      const [ux, uy] = m === 'd' ? [x1, y1] : pts[1];
+      pts.push(uy === y2 ? [x2 - Math.sign(x2 - ux) * (mw + 2), y2] : [x2, y2 - Math.sign(y2 - uy) * (mh + 2)]);
+      const d = 'M' + pts.map(p => p.join(' ')).join('L');
+      pon('path', {d, class: 'flecha', 'marker-end': 'url(#neg-punta)'});
+      const l = pon('path', {d, class: 'via'}), largo = l.getTotalLength();
+      l.setAttribute('stroke-dasharray', largo); lineas[a + ' ' + b] = {l, largo};
+      if (rot) { const v = pts[1][0] === x1, s = Math.sign(v ? pts[1][1] - y1 : pts[1][0] - x1); pon('text', {x: v ? x1 + 15 : x1 + s * 30, y: v ? y1 + s * 34 + 4 : y1 - 9, class: 'rot'}, svg, rot); }
+    });
+    for (const n in N) {
+      const [t, txt] = N[n], e = pon('g', {class: 'nodo ' + t, transform: `translate(${X(n)} ${Y(n)})`}), [mw, mh] = medio(n);
+      if (t === 't') pon('rect', {x: -mw, y: -mh, width: mw * 2, height: mh * 2, rx: 8}, e);
+      else if (t === 'i' || t === 'f') pon('circle', {r: 13}, e);
+      else pon('path', {d: 'M0 -19L19 0L0 19L-19 0z'}, e);
+      if (t === 'y') pon('path', {d: 'M0 -8V8M-8 0H8', class: 'signo'}, e);
+      if (t === 'o') pon('circle', {r: 7.5, class: 'signo'}, e);
+      const L = txt ? txt.split('|') : [], alto = pie ? 15 : 17;
+      const [tx, ty, lado] = t === 't' ? [0, 5 - (L.length - 1) * alto / 2] : t === 'i' ? (pie ? [0, -18] : [0, 32]) : t === 'f' ? (pie ? [0, 29] : [0, 32]) : n === 'x1' ? (pie ? [25, -9] : [0, 38]) : pie ? [0, 36] : [27, -8];
+      L.forEach((s, i) => pon('text', {x: tx, y: ty + i * alto, class: tx ? 'izq' : ''}, e, s));
+      nodos[n] = e;
+    }
+    fichas = [0, 1, 2].map(() => pon('circle', {r: pie ? 7 : 9, class: 'ficha'}));
+  };
+
+  const pinta = () => {
+    const puntos = [], frases = [];
+    for (const k in lineas) {
+      const v = P.via[k], {l, largo} = lineas[k], f = v ? Math.min(1, Math.max(0, (T - v.ini) / PASO)) : 0;
+      l.style.strokeDashoffset = largo * (1 - f); l.style.opacity = f ? 1 : 0;
+      const llega = P.ini[k.split(' ')[1]];
+      if (v && T >= v.ini && T < llega) { puntos.push(l.getPointAtLength(largo * f)); if (f === 1 && ESPERA[k]) frases.push(ESPERA[k]); }
+    }
+    for (const n in N) {
+      const ya = n in P.ini && T >= P.ini[n], va = ya && T < P.fin[n];
+      nodos[n].classList.toggle('va', va); nodos[n].classList.toggle('ya', ya && !va);
+      if (va && N[n][7]) frases.unshift(`${N[n][7]}: ${N[n][8]}.`);
+    }
+    fichas.forEach((c, i) => { c.style.display = puntos[i] ? '' : 'none'; if (puntos[i]) { c.setAttribute('cx', puntos[i].x); c.setAttribute('cy', puntos[i].y); } });
+    const acaba = T >= P.total, libre = 'lib' in P.fin;
+    $('neg-tit').textContent = acaba ? `${nombre}: ${libre ? 'en libertad' : 'en un santuario'}` : `${nombre}: caso abierto`;
+    if (acaba) $('neg-txt').textContent = libre ? 'El ciudadano que dio el aviso recibe el correo de la suelta.' : dec[0].checked ? 'No está apto para la suelta. El ciudadano recibe el correo del traslado.' : 'Es el camino más corto: no hay tratamiento y el ciudadano recibe el correo del traslado.';
+    else if (frases.length) $('neg-txt').textContent = frases.join(' ');
+  };
+  const corre = () => {
+    cancelAnimationFrame(cuadro); P = plan();
+    dec.slice(1).forEach(c => { c.disabled = !dec[0].checked; });
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { T = P.total; return pinta(); }
+    let t0; T = 0; pinta();
+    const paso = t => { t0 ??= t; T = Math.min(P.total, t - t0); pinta(); if (T < P.total) cuadro = requestAnimationFrame(paso); };
+    cuadro = requestAnimationFrame(paso);
+  };
+  caja.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    marca(caja, b); nombre = CASOS[b.value][0]; dec.forEach((c, i) => { c.checked = CASOS[b.value][i + 1]; }); corre();
+  });
+  dec.forEach(c => c.addEventListener('change', () => { marca(caja, null); nombre = 'Tu caso'; corre(); }));
+  const mide = () => { const v = (svg.parentNode.clientWidth || 1100) < 860; if (v !== pie) { pie = v; dibuja(); pinta(); } };
+  new ResizeObserver(mide).observe(svg.parentNode);
+  mide();
+});

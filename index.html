@@ -83,10 +83,10 @@ h1{font-size:clamp(42px,5.4vw,78px);line-height:.98;font-weight:800;letter-spaci
 .sub{margin-top:14px;font-size:19px;color:var(--soft)}
 .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,80px) clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,52px)}
 .plate{display:flex;flex-direction:column;gap:20px}
-.plate.wide,.plate.solo-tx{grid-column:1/-1}
+.plate.wide,.plate.ancha{grid-column:1/-1}
 .plate.wide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,48px);align-items:center}
-.plate:not(.wide):not(.solo-tx){display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:20px}
-.solo-tx{border-top:1px solid var(--line);padding-top:28px}
+.plate:not(.wide):not(.ancha){display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:20px}
+.ancha .tx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(24px,4vw,48px);margin-top:20px}.ancha .tx div p:first-child{margin-top:0}
 .tx p{margin-top:10px}
 .tx small{display:block;font-size:15px;color:var(--soft);font-weight:400;margin-top:3px}
 .tx a{font-weight:650;min-height:44px;display:inline-flex;align-items:center;margin:6px 18px 0 0}
@@ -150,6 +150,23 @@ textarea{width:100%;resize:vertical;border:2px solid var(--fi);border-radius:8px
 #min-red circle{fill:light-dark(#1d3bb8,#9db2ff);stroke:var(--fb);stroke-width:2;cursor:pointer}#min-red circle.va{fill:#c2274b;stroke:light-dark(#161a2b,#fff)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 .scroll{overflow:auto;max-height:280px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px 10px 6px 0;border-bottom:1px solid light-dark(#d3d7e2,#333950);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.casillas{display:flex;flex-wrap:wrap;gap:0 22px}.casillas label{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:16px;cursor:pointer}.casillas input{width:22px;height:22px;margin:0;accent-color:var(--ac)}.casillas label:has(:disabled){opacity:.5;cursor:default}
+.f-pil{--fb:light-dark(#123c8c,#152f66);--fi:#fff;--ac:#ffd21f}.f-pil .ctl button[aria-pressed=true]{background:#ffd21f;border-color:#ffd21f;color:#161a2b}
+#pil-mapa{display:block;width:100%;height:clamp(230px,24vw,300px);border-radius:10px;background:#0d2d6c;overflow:hidden}
+#pil-mapa .senda{fill:none;stroke:#ffd21f;stroke-width:4;stroke-dasharray:1 9;stroke-linecap:round}#pil-mapa .andado{fill:none;stroke:#ffd21f;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#pil-mapa .radar{fill:#fff;fill-opacity:.13;stroke:#fff;stroke-opacity:.6;stroke-width:1.5}#pil-mapa .pueblo{fill:#0d2d6c;stroke:#ffd21f;stroke-width:3}
+#pil-mapa text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle;stroke:#0d2d6c;stroke-width:4px;paint-order:stroke}#pil-mapa .aldea{font-size:13.5px;font-weight:500}
+#pil-mapa .neg circle{fill:#2a55ac;stroke:#a9bfec;stroke-width:1.5}#pil-mapa .neg text{font-size:13px;stroke:none}#pil-mapa .neg.va circle{fill:#fff;stroke:#fff}#pil-mapa .neg.va text{fill:#123c8c}
+#pil-mapa .yo circle{fill:#ffd21f;stroke:#fff;stroke-width:3}#pil-mapa .yo path{fill:none;stroke:#161a2b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.camino{gap:16px;flex-wrap:nowrap}.camino button{min-width:102px}.camino div{flex:1}.camino input{display:block;width:100%;min-height:0;height:28px;padding:0;border:0;margin:0;direction:rtl;accent-color:#ffd21f}.camino p{display:flex;justify-content:space-between;font-size:14px;line-height:1.2;margin:0;max-width:none}
+#pil-lista{list-style:none;margin:0;padding:0;min-height:114px;font-size:16px;line-height:1.35}#pil-lista li{padding:8px 0;border-top:1px solid #ffffff40}#pil-lista b,#pil-lista span,#pil-lista em{display:inline-block;margin-right:12px}#pil-lista em{font-style:normal;font-weight:650;color:#ffd21f}
+.f-neg{--fb:light-dark(#eaf2d3,#1d2616);--ac:light-dark(#3c6b12,#a9d46a);--caja:light-dark(#fff,#10160b)}
+#neg-red{display:block;width:100%;height:auto}#neg-red.pie{max-width:440px;margin:auto}
+#neg-red .calle{fill:light-dark(#f7fbec,#161d10);stroke:light-dark(#c9d8a5,#3b4b2b)}#neg-red text{fill:var(--fi);font-size:16px;text-anchor:middle}#neg-red .izq{text-anchor:start}#neg-red .quien{font-weight:650;font-size:15px;fill:light-dark(#4b5b2c,#b9c9a0)}
+#neg-red.pie text{font-size:13.5px}#neg-red.pie .quien{font-size:13.5px}#neg-red .rot{font-weight:700}
+#neg-red .flecha{fill:none;stroke:light-dark(#8b9a6c,#6d7d55);stroke-width:1.5}#neg-red .punta{fill:light-dark(#8b9a6c,#6d7d55)}#neg-red .via{fill:none;stroke:var(--ac);stroke-width:5;stroke-linejoin:round}
+#neg-red .nodo>:first-child{fill:var(--caja);stroke:light-dark(#8b9a6c,#6d7d55);stroke-width:1.5}#neg-red .f>:first-child{stroke-width:4}#neg-red .nodo.ya>:first-child{stroke:var(--ac);stroke-width:3}#neg-red .f.ya>:first-child{fill:var(--ac)}#neg-red .nodo.va>:first-child{fill:#ffc21f;stroke:#161a2b;stroke-width:3}#neg-red .t.va text{fill:#161a2b}
+#neg-red .signo{fill:none;stroke:var(--fi);stroke-width:2.5}#neg-red .va .signo{stroke:#161a2b}#neg-red .ficha{fill:#ffc21f;stroke:#161a2b;stroke-width:3}#neg-txt{min-height:27px;max-width:none}
 .know{background:var(--blue);color:#fff}
 .know dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:clamp(28px,4vw,48px)}
 .know dt{font-size:20px;font-weight:700;color:var(--sun)}
@@ -172,10 +189,11 @@ footer .cta{margin-top:0}
  .hero .mid{padding:22px 0 0}
  .hero figure img{position:static;aspect-ratio:4/3;height:auto}
  .hero figcaption{position:static;max-width:none}
- .plates,.plate.wide{grid-template-columns:minmax(0,1fr)}
+ .plates,.plate.wide,.ancha .tx{grid-template-columns:minmax(0,1fr)}
  .two,.did,.know dl,.edu{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){textarea{font-size:16px}.datos{grid-template-columns:repeat(20,minmax(0,1fr))}.ruta{grid-template-columns:minmax(0,1fr);gap:12px}.ruta li+li::before{right:auto;left:24px;top:-14px;width:2px;height:12px}.json{grid-template-columns:minmax(0,1fr)}.puertas{grid-template-columns:repeat(6,minmax(0,1fr))}.red button{width:48px;height:48px}.nums{grid-template-columns:minmax(0,1fr)}.nums div{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:14px;align-items:center}.nums dd{margin:0}}
+@media(max-width:860px){#neg-txt{min-height:81px}.ancha .tx div p:first-child{margin-top:10px}}
+@media(max-width:560px){textarea{font-size:16px}#pil-lista{min-height:234px}.datos{grid-template-columns:repeat(20,minmax(0,1fr))}.ruta{grid-template-columns:minmax(0,1fr);gap:12px}.ruta li+li::before{right:auto;left:24px;top:-14px;width:2px;height:12px}.json{grid-template-columns:minmax(0,1fr)}.puertas{grid-template-columns:repeat(6,minmax(0,1fr))}.red button{width:48px;height:48px}.nums{grid-template-columns:minmax(0,1fr)}.nums div{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:14px;align-items:center}.nums dd{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{
  @page{margin:14mm}
@@ -196,8 +214,8 @@ footer .cta{margin-top:0}
  .nums dd,.did p,.edu p,.know dd,.tx p,.tx small,.bars div{font-size:9.5pt;margin-top:1mm}.bars{margin-top:2mm;gap:0}.bars b{font-size:11pt}.know dt{margin-top:0}p{max-width:none}
  .tx a,.links a{min-height:0}.links{margin-top:2mm}
  .solo{display:block!important}
- .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm 8mm;margin-top:3mm}.plate.plate.plate{display:block;grid-row:auto}.plate.wide,.plate.solo-tx{grid-column:auto;border:0;padding:0}.tx small{display:inline;margin-left:2mm}.tx a{margin-top:0}
- .did div,.know dl div,.edu div,.plate{break-inside:avoid}h2{break-after:avoid}
+ .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm 8mm;margin-top:3mm}.plate.plate.plate{display:block;grid-row:auto}.plate.wide,.plate.ancha{grid-column:auto}.ancha .tx{display:block;margin:0}.tx small{display:inline;margin-left:2mm}.tx a{margin-top:0}
+ .did div,.know,.edu div,.plate{break-inside:avoid}h2{break-after:avoid}
 }
 </style>
 </head>
@@ -323,17 +341,19 @@ footer .cta{margin-top:0}
         <p class="note noimp">Versión reducida del lenguaje, escrita aparte para esta página. El repositorio del equipo es privado.</p></div>
     </article>
 
-    <article class="plate wide">
-      <div class="fig f-dis">
-        <form id="dis-form" class="ctl"><input id="dis-a" type="number" step="any" value="5" aria-label="Primer número"><select id="dis-op" aria-label="Operación"><option value="sum">+</option><option value="sub">−</option><option value="mult">×</option><option value="div">÷</option></select><input id="dis-b" type="number" step="any" value="3" aria-label="Segundo número"><button type="submit">Enviar</button></form>
-        <ol class="ruta" id="dis-ruta"><li>Cliente</li><li>Kafka <small>calculator_<wbr>requests</small></li><li>Pasarela <small>gateway.py</small></li><li>Servidor Ice <small>server.py</small></li><li>Kafka <small>calculator_<wbr>responses</small></li></ol>
-        <p class="note" id="dis-txt" aria-live="polite"></p>
-        <div class="json"><div>Petición<pre id="dis-pet"></pre></div><div>Respuesta<pre id="dis-res"></pre></div></div>
+    <article class="plate ancha">
+      <div class="fig f-neg">
+        <p class="big" id="neg-tit" aria-live="polite"></p>
+        <div class="ctl" id="neg-casos" role="group" aria-label="Elige un animal"><button type="button" value="aguila" aria-pressed="true">Águila real</button><button type="button" value="erizo" aria-pressed="false">Erizo común</button><button type="button" value="lince" aria-pressed="false">Lince ibérico</button><button type="button" value="buho" aria-pressed="false">Búho real</button><button type="button" value="nutria" aria-pressed="false">Nutria</button></div>
+        <div class="casillas" role="group" aria-label="Decisiones del caso"><label><input type="checkbox" id="neg-rec" checked>Se puede recuperar</label><label><input type="checkbox" id="neg-cir" checked>Necesita cirugía</label><label><input type="checkbox" id="neg-mat" checked>Necesita material</label><label><input type="checkbox" id="neg-apto" checked>Apto para la suelta</label></div>
+        <svg id="neg-red" role="img" aria-label="Diagrama BPMN del rescate, con una calle para el coordinador, otra para el veterinario y otra para el cuidador. El recorrido del caso queda marcado."></svg>
+        <p class="note" id="neg-txt"></p>
       </div>
-      <div class="tx"><h3>Calculadora distribuida <small>2025</small></h3>
-        <p>Un servidor ZeroC Ice que hace las cuentas y una pasarela en Python que lo conecta con Apache Kafka: lee cada petición de una cola y deja el resultado en otra. Si algo falla, responde con el error.</p>
-        <p class="note noimp">Prueba a dividir entre cero.</p>
-        <a href="https://github.com/ferpotenUCLM/DistributedSystems">Código</a></div>
+      <div class="tx"><h3>Rescate de fauna salvaje <small>Ingeniería del Negocio, 2026‑27</small></h3>
+        <div><p>El proceso completo de un centro de recuperación de animales, modelado en BPMN 2.0 y puesto en marcha con Bizagi Studio: formularios, reglas de negocio, tareas repartidas por puesto y carga de trabajo, un servicio web SOAP que pide el material y correos automáticos.</p>
+        <p>Los cinco casos están probados en el portal de trabajo y se ven en un vídeo de nueve minutos. El repositorio incluye también el taller de solicitud de vacaciones y el modelo de admisión a un máster.</p>
+        <p class="note noimp">Elige un animal o cambia las decisiones y sigue la ficha. Las tareas en paralelo se esperan unas a otras. El centro y los casos son ficticios.</p>
+        <a href="https://ferpotenuclm.github.io/INGENIER-A-DEL-NEGOCIO/">Web del proyecto</a> <a href="https://github.com/ferpotenUCLM/INGENIER-A-DEL-NEGOCIO">Código y modelos</a></div></div>
     </article>
 
     <article class="plate">
@@ -361,17 +381,19 @@ footer .cta{margin-top:0}
     </article>
 
     <article class="plate wide">
-      <div class="fig f-min">
-        <div class="ctl" id="min-eje" role="group" aria-label="Variable con la que se compara"><button type="button" value="pob" aria-pressed="true">Pobreza</button><button type="button" value="ley" aria-pressed="false">Leyes</button><select id="min-est" aria-label="Estado"></select></div>
-        <p class="big" id="min-tit"></p><p class="note" id="min-txt" aria-live="polite"></p>
-        <svg id="min-red" role="img" aria-label="Nube de puntos con los 50 estados: incidentes con armas por cada 100 000 habitantes frente a la variable elegida, en 2017"></svg>
-        <details><summary>Ver los datos en una tabla</summary><div class="scroll"><table><thead><tr><th>Estado</th><th>Incidentes</th><th>Pobreza (%)</th><th>Leyes</th></tr></thead><tbody id="min-tabla"></tbody></table></div></details>
+      <div class="fig f-pil">
+        <div><p class="big" id="pil-etapa"></p><p class="note" id="pil-dist"></p></div>
+        <svg id="pil-mapa" role="img" aria-label="Mapa del Camino entre Sarria y Santiago, centrado en el peregrino, con los negocios que tiene alrededor"></svg>
+        <div class="ctl camino"><button type="button" id="pil-anda">Caminar</button><div><input type="range" id="pil-km" min="0" max="114.2" step="0.1" value="47" aria-label="Kilómetro del Camino"><p><span>Santiago</span><span>Sarria</span></p></div></div>
+        <div class="ctl" id="pil-tipos" role="group" aria-label="Tipo de negocio"><button type="button" value="" aria-pressed="true">Todo</button><button type="button" value="A" aria-pressed="false">Albergues</button><button type="button" value="R" aria-pressed="false">Restaurantes</button><button type="button" value="F" aria-pressed="false">Farmacias</button></div>
+        <div class="casillas"><label><input type="checkbox" id="pil-permiso" checked>Compartir mi ubicación</label><label><input type="checkbox" id="pil-ofertas">Recibir ofertas</label></div>
+        <ul id="pil-lista"></ul>
       </div>
-      <div class="tx"><h3>Incidentes con armas en Estados Unidos <small>Minería de Datos, 2023‑24, en equipo</small></h3>
-        <p>¿Se relacionan con los fines de semana, el clima, la pobreza o las leyes? Limpiamos y cruzamos los datos de cada estado con pandas y aplicamos regresión lineal, PCA y k‑means++.</p>
-        <p>En la regresión, el estado y el año pesaban más que la tasa de pobreza, que no resultó significativa (p&nbsp;=&nbsp;0,857).</p>
-        <p class="note noimp">Cada punto es un estado. Washington D. C., con 161 incidentes por cada 100 000 habitantes, queda fuera de la escala.</p>
-        <a href="https://github.com/israelMateos/analisis-violencia-armas">Código</a></div>
+      <div class="tx"><h3>Pilgrimfy <small>Ingeniería del Software II, 2022, en equipo de cinco</small></h3>
+        <p>Una aplicación que une a peregrinos y negocios. Quien camina organiza su ruta por etapas, encuentra qué tiene cerca, lo valora y publica su blog. Quien tiene un negocio responde a los comentarios, lanza ofertas y consulta estadísticas.</p>
+        <p>Nueve casos de uso en nueve iteraciones, cada una con requisitos, análisis y diseño en UML, implementación y pruebas. Java con Maven, en tres capas y con acceso a datos mediante DAO.</p>
+        <p class="note noimp">En el repositorio, la búsqueda llegó hasta el diseño; aquí está programada a partir de él, en los últimos 114 km del Camino Francés. Los negocios son inventados y el trazado, aproximado.</p>
+        <a href="https://github.com/PabloDelHoyo/ISO2-2022-A02">Código y diagramas</a></div>
     </article>
 
     <article class="plate">
@@ -400,6 +422,33 @@ footer .cta{margin-top:0}
     </article>
 
     <article class="plate wide">
+      <div class="fig f-dis">
+        <form id="dis-form" class="ctl"><input id="dis-a" type="number" step="any" value="5" aria-label="Primer número"><select id="dis-op" aria-label="Operación"><option value="sum">+</option><option value="sub">−</option><option value="mult">×</option><option value="div">÷</option></select><input id="dis-b" type="number" step="any" value="3" aria-label="Segundo número"><button type="submit">Enviar</button></form>
+        <ol class="ruta" id="dis-ruta"><li>Cliente</li><li>Kafka <small>calculator_<wbr>requests</small></li><li>Pasarela <small>gateway.py</small></li><li>Servidor Ice <small>server.py</small></li><li>Kafka <small>calculator_<wbr>responses</small></li></ol>
+        <p class="note" id="dis-txt" aria-live="polite"></p>
+        <div class="json"><div>Petición<pre id="dis-pet"></pre></div><div>Respuesta<pre id="dis-res"></pre></div></div>
+      </div>
+      <div class="tx"><h3>Calculadora distribuida <small>2025</small></h3>
+        <p>Un servidor ZeroC Ice que hace las cuentas y una pasarela en Python que lo conecta con Apache Kafka: lee cada petición de una cola y deja el resultado en otra. Si algo falla, responde con el error.</p>
+        <p class="note noimp">Prueba a dividir entre cero.</p>
+        <a href="https://github.com/ferpotenUCLM/DistributedSystems">Código</a></div>
+    </article>
+
+    <article class="plate">
+      <div class="fig f-min">
+        <div class="ctl" id="min-eje" role="group" aria-label="Variable con la que se compara"><button type="button" value="pob" aria-pressed="true">Pobreza</button><button type="button" value="ley" aria-pressed="false">Leyes</button><select id="min-est" aria-label="Estado"></select></div>
+        <p class="big" id="min-tit"></p><p class="note" id="min-txt" aria-live="polite"></p>
+        <svg id="min-red" role="img" aria-label="Nube de puntos con los 50 estados: incidentes con armas por cada 100 000 habitantes frente a la variable elegida, en 2017"></svg>
+        <details><summary>Ver los datos en una tabla</summary><div class="scroll"><table><thead><tr><th>Estado</th><th>Incidentes</th><th>Pobreza (%)</th><th>Leyes</th></tr></thead><tbody id="min-tabla"></tbody></table></div></details>
+      </div>
+      <div class="tx"><h3>Incidentes con armas en Estados Unidos <small>Minería de Datos, 2023‑24, en equipo</small></h3>
+        <p>¿Se relacionan con los fines de semana, el clima, la pobreza o las leyes? Limpiamos y cruzamos los datos de cada estado con pandas y aplicamos regresión lineal, PCA y k‑means++.</p>
+        <p>En la regresión, el estado y el año pesaban más que la tasa de pobreza, que no resultó significativa (p&nbsp;=&nbsp;0,857).</p>
+        <p class="note noimp">Cada punto es un estado. Washington D. C., con 161 incidentes por cada 100 000 habitantes, queda fuera de la escala.</p>
+        <a href="https://github.com/israelMateos/analisis-violencia-armas">Código</a></div>
+    </article>
+
+    <article class="plate">
       <div class="fig f-adv">
         <p class="big" id="adv-tit" aria-live="polite"></p><p class="note" id="adv-cat"></p>
         <div class="puertas" id="adv-puertas"></div>
@@ -409,12 +458,6 @@ footer .cta{margin-top:0}
         <p>Web de 24 días con una actividad diaria que se desbloquea por fecha y recuerda el progreso en el navegador. HTML, CSS y JavaScript, sin dependencias.</p>
         <p class="note noimp">Aquí puedes abrir todas las puertas; en la web original se abren día a día.</p>
         <a href="https://ferpotenuclm.github.io/Calendario-Adviento/">Abrir el calendario</a> <a href="https://github.com/ferpotenUCLM/Calendario-Adviento">Código</a></div>
-    </article>
-
-    <article class="plate solo-tx">
-      <div class="tx"><h3>Pilgrimfy <small>2022, en equipo</small></h3>
-        <p>Proyecto de Ingeniería del Software II entre cinco personas, del análisis y el diseño en UML al código en Java con Maven.</p>
-        <a href="https://github.com/PabloDelHoyo/ISO2-2022-A02">Código</a></div>
     </article>
   </div>
 </div></section>
